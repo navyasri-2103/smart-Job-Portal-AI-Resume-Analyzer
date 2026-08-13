@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="glass-card p-5">
+            <h2 class="fw-bold mb-4 text-center text-gradient">🔑 Sign In</h2>
+            
+            <form method="POST">
+                {% csrf_token %}
+                
+                <div class="mb-3">
+                    <label class="form-label text-white-50 fw-bold">Username</label>
+                    {{ form.username }}
+                    {% if form.username.errors %}
+                        <div class="text-danger small mt-1">{{ form.username.errors }}</div>
+                    {% endif %}
+                </div>
+                
+                <div class="mb-4">
+                    <label class="form-label text-white-50 fw-bold">Password</label>
+                    {{ form.password }}
+                    {% if form.password.errors %}
+                        <div class="text-danger small mt-1">{{ form.password.errors }}</div>
+                    {% endif %}
+                </div>
+                
+                <button type="submit" class="btn btn-gradient-primary w-100 py-3">Login</button>
+            </form>
+            
+            <div class="text-center mt-4">
+                <p class="text-white-50 mb-0">Don't have an account? <a href="{% url 'register' %}" style="color: #a78bfa;">Create one</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

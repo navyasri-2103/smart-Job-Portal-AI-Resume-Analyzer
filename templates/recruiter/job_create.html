@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="glass-card p-5">
+            <h2 class="fw-bold mb-4 text-gradient">💼 Post a Job Opening</h2>
+            
+            <form method="POST">
+                {% csrf_token %}
+                
+                <div class="mb-3">
+                    <label class="form-label text-white-50 fw-bold">Job Title</label>
+                    <input type="text" name="title" class="form-control" placeholder="e.g. Senior Django Developer" required>
+                </div>
+                
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label text-white-50 fw-bold">Location</label>
+                        <input type="text" name="location" class="form-control" placeholder="e.g. Bangalore, Remote" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-white-50 fw-bold">Salary Range</label>
+                        <input type="text" name="salary_range" class="form-control" placeholder="e.g. $80,000 - $100,000" value="Negotiable">
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label text-white-50 fw-bold">Skills Required (Comma-separated)</label>
+                    <input type="text" name="skills_required" class="form-control" placeholder="e.g. Python, Django, PostgreSQL, Docker" required>
+                    <div class="form-text text-white-50 small">Separating skills by commas enables the AI skill extractor to check match compatibility.</div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label text-white-50 fw-bold">Job Description</label>
+                    <textarea name="description" class="form-control" rows="6" placeholder="Describe the job responsibilities, goals, and day-to-day requirements..." required></textarea>
+                </div>
+                
+                <div class="d-flex gap-3">
+                    <button type="submit" class="btn btn-gradient-primary flex-grow-1 py-3">Publish Posting</button>
+                    <a href="{% url 'recruiter_dashboard' %}" class="btn btn-gradient-secondary py-3 px-4">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

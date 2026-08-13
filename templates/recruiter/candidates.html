@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-card p-5 mb-5 d-flex flex-md-row flex-column justify-content-between align-items-md-center gap-3">
+    <div>
+        <span class="badge bg-secondary mb-2">Applicants List</span>
+        <h2 class="fw-bold mb-1 text-gradient">{{ job.title }}</h2>
+        <p class="text-white-50 mb-0">🏢 Company Posting | 📍 {{ job.location }}</p>
+    </div>
+    <div>
+        <a href="{% url 'recruiter_dashboard' %}" class="btn btn-gradient-secondary py-3 px-4">🔙 Back to Dashboard</a>
+    </div>
+</div>
+
+<h3 class="fw-bold mb-4 text-white">Candidates Sorted by AI Match Score</h3>
+<div class="row">
+    {% if applications %}
+        {% for app in applications %}
+            <div class="col-md-12 mb-4">
+                <div class="glass-card p-5">
+                    <div class="row align-items-center">
+                        <!-- Left info: Candidate profile & resume download -->
+                        <div class="col-md-5 mb-3 mb-md-0">
+                            <h4 class="fw-bold text-white mb-2">{{ app.seeker.first_name }} {{ app.seeker.last_name }}</h4>
+                            <p class="text-white-50 mb-2 small">📧 Email: {{ app.seeker.email }} | 📞 Phone: {{ app.seeker.seeker_profile.phone|default:"Not specified" }}</p>
+                            <p class="text-white-50 small mb-3">🎓 Education: {{ app.seeker.seeker_profile.education|truncatewords:20 }}</p>
+                            
+                            {% if app.seeker.seeker_profile.resume %}
+                                <a href="{{ app.seeker.seeker_profile.resume.url }}" class="btn btn-sm btn-outline-info px-4 py-2" download>
+                                    📄 Download Resume PDF
+                                </a>
+                            {% else %}
+                                <span class="text-white-50 small text-warning">⚠ Applied without resume file</span>
+                            {% endif %}
+                        </div>
+
+                        <!-- Middle info: AI Match breakdown score gauges -->
+                        <div class="col-md-4 mb-3 mb-md-0 text-center border-start border-end border-secondary border-opacity-25 px-4">
+                            <div class="d-flex justify-content-around align-items-center">
+                                <div>
+                                    <div class="progress-circle mb-2" data-score="{{ app.match_score|default:0 }}" style="width: 80px; height: 80px; font-size: 1.1rem;"></div>
+                                    <span class="small text-white-50 fw-bold d-block">Overall Score</span>
+                                </div>
+                                <div class="text-start">
+                                    <p class="mb-1 small text-white-50">🤖 Semantic Text: <strong class="text-white">{{ app.semantic_score|default:0 }}%</strong></p>
+                                    <p class="mb-1 small text-white-50">🛠️ Skills Match: <strong class="text-white">{{ app.skills_score|default:0 }}%</strong></p>
+                                    <p class="mb-0 small text-white-50">📋 Current Status: <strong class="text-gradient">{{ app.get_status_display }}</strong></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right info: Selection actions -->
+                        <div class="col-md-3 text-md-end text-start">
+                            <div class="d-flex flex-column gap-2">
+                                <a href="{% url 'update_status' app_id=app.id status='shortlisted' %}" class="btn btn-sm btn-success py-2 fw-bold">
+                                    ✓ Shortlist Candidate
+                                </a>
+                                <a href="{% url 'update_status' app_id=app.id status='review' %}" class="btn btn-sm btn-warning py-2 text-dark fw-bold">
+                                    ⚙ Move to Review
+                                </a>
+                                <a href="{% url 'update_status' app_id=app.id status='rejected' %}" class="btn btn-sm btn-danger py-2 fw-bold">
+                                    ✗ Reject Candidate
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skills details matching -->
+                    <div class="mt-4 pt-4 border-top border-secondary border-opacity-10 row">
+                        <div class="col-md-6 mb-2">
+                            <h6 class="fw-bold text-white small mb-2">🛠️ Matched Skills</h6>
+                            <div class="d-flex flex-wrap">
+                                {% if app.seeker.seeker_profile.get_skills_list %}
+                                    {% for skill in app.seeker.seeker_profile.get_skills_list %}
+                                        <span class="skill-tag">{{ skill }}</span>
+                                    {% endfor %}
+                                {% else %}
+                                    <span class="text-white-50 small">No skill profiles defined.</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <h6 class="fw-bold text-white small mb-2">⚠️ Missing Skills (Suggestions to Learn)</h6>
+                            <div class="d-flex flex-wrap">
+                                {% if app.get_missing_skills_list %}
+                                    {% for skill in app.get_missing_skills_list %}
+                                        <span class="skill-tag-missing">{{ skill }}</span>
+                                    {% endfor %}
+                                {% else %}
+                                    <span class="text-success small">✓ Candidate possesses all required skills!</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="col-12">
+            <div class="glass-card p-5 text-center">
+                <p class="text-white-50 mb-0">No applications have been submitted for this job opening yet.</p>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

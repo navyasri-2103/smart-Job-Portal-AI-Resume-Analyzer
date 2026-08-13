@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row align-items-center my-5 py-5">
+    <!-- Left column: Hero text -->
+    <div class="col-lg-6 mb-5 mb-lg-0">
+        <span
+            class="badge bg-purple bg-opacity-25 text-purple border border-purple border-opacity-50 px-3 py-2 rounded-pill mb-3"
+            style="background: rgba(139,92,246,0.15); color: #c084fc; border: 1px solid rgba(139,92,246,0.3);">
+            🚀 AI-Powered Recruitment
+        </span>
+        <h1 class="display-3 fw-bold mb-4 text-white">
+            Find Jobs & Match Your <span
+                style="background: linear-gradient(135deg, #a78bfa 0%, #818cf8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Resume</span>
+        </h1>
+        <p class="lead text-white-50 mb-4 fs-5" style="max-width: 500px;">
+            A next-generation job portal that automatically parses your resume, matches your skills with recruiters'
+            requirements, and calculates your compatibility scores using NLP.
+        </p>
+        <div class="d-flex flex-sm-row flex-column gap-3">
+            <a href="{% url 'register' %}" class="btn btn-gradient-primary btn-lg px-4 py-3 text-white">Find Jobs / Hire Talent</a>
+            <a href="{% url 'login' %}" class="btn btn-gradient-secondary btn-lg px-4 py-3 text-white">Sign In</a>
+        </div>
+    </div>
+
+    <!-- Right column: Glowing card feature dashboard summary -->
+    <div class="col-lg-6 text-center">
+        <div class="glass-card p-5 mx-auto" style="max-width: 480px;">
+            <div class="progress-circle" data-score="85"></div>
+            <h4 class="fw-bold mt-4 mb-2 text-white">Advanced Match Score</h4>
+            <p class="text-white-50 small mb-4">Semantic similarity and skill overlap calculation</p>
+
+            <div class="p-3 bg-dark bg-opacity-25 rounded-3 border border-secondary text-start mb-3">
+                <p class="mb-1 text-white font-weight-bold">🎯 Extracted Skills</p>
+                <div class="d-flex flex-wrap mt-2">
+                    <span
+                        class="badge bg-purple bg-opacity-25 text-purple border border-purple border-opacity-25 px-2 py-1 rounded-pill m-1"
+                        style="font-size:0.75rem; background:rgba(139,92,246,0.12); color:#c084fc;">Python</span>
+                    <span
+                        class="badge bg-purple bg-opacity-25 text-purple border border-purple border-opacity-25 px-2 py-1 rounded-pill m-1"
+                        style="font-size:0.75rem; background:rgba(139,92,246,0.12); color:#c084fc;">Django</span>
+                    <span
+                        class="badge bg-purple bg-opacity-25 text-purple border border-purple border-opacity-25 px-2 py-1 rounded-pill m-1"
+                        style="font-size:0.75rem; background:rgba(139,92,246,0.12); color:#c084fc;">SQL</span>
+                </div>
+            </div>
+
+            <div class="p-3 bg-dark bg-opacity-25 rounded-3 border border-secondary text-start">
+                <p class="mb-1 text-white font-weight-bold">⚠️ Missing Skills</p>
+                <div class="d-flex flex-wrap mt-2">
+                    <span
+                        class="badge bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25 px-2 py-1 rounded-pill m-1"
+                        style="font-size:0.75rem; background:rgba(239,68,68,0.1); color:#f87171;">Docker</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

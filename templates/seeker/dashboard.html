@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <!-- Left column: Welcome card & Recommended Jobs -->
+    <div class="col-lg-8 mb-4">
+        <!-- Welcome Card -->
+        <div class="glass-card p-5 mb-4">
+            <h2 class="fw-bold mb-2">Welcome back, <span class="text-gradient">{{ user.first_name|default:user.username }}</span>!</h2>
+            <p class="text-white-50">Here is the matching status of your profile against active job openings.</p>
+            <div class="d-flex flex-wrap mt-3 gap-2">
+                <a href="{% url 'job_list' %}" class="btn btn-gradient-primary">🔍 Browse Jobs</a>
+                <a href="{% url 'profile' %}" class="btn btn-gradient-secondary">📝 Edit Profile / Upload Resume</a>
+            </div>
+        </div>
+
+        <!-- AI Recommended Jobs Section -->
+        <h3 class="fw-bold mb-4 text-white mt-5">✨ AI Recommended Jobs (Top Matches)</h3>
+        {% if recommended_jobs %}
+            <div class="row">
+                {% for job, match in recommended_jobs %}
+                    <div class="col-md-12 mb-3">
+                        <div class="glass-card p-4 d-flex flex-md-row flex-column align-items-md-center justify-content-between gap-3">
+                            <div>
+                                <h5 class="fw-bold text-white mb-1">{{ job.title }}</h5>
+                                <p class="text-white-50 mb-2 small">🏢 Posted by: {{ job.recruiter.recruiter_profile.company_name|default:job.recruiter.username }} | 📍 {{ job.location }}</p>
+                                <div class="d-flex flex-wrap">
+                                    {% for skill in job.get_skills_list %}
+                                        <span class="skill-tag">{{ skill }}</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <div class="text-md-end text-start">
+                                <div class="badge bg-purple bg-opacity-25 text-purple border border-purple border-opacity-50 px-3 py-2 rounded-pill fs-6 mb-2 d-inline-block">
+                                    {{ match }}% Skill Match
+                                </div>
+                                <div>
+                                    <a href="{% url 'apply_job' job_id=job.id %}" class="btn btn-sm btn-gradient-primary px-4 py-2">Apply Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="glass-card p-5 text-center">
+                <p class="text-white-50 mb-0">No recommendations available. Update your profile skills or upload a resume to get custom matches!</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Right column: Application Tracker & Completeness Score -->
+    <div class="col-lg-4 mb-4">
+        <!-- Quick stats card -->
+        <div class="glass-card p-5 text-center mb-4">
+            <h4 class="fw-bold mb-4 text-white">Resume Strength</h4>
+            <div class="progress-circle mb-3" data-score="{{ profile.resume_score|default:0 }}"></div>
+            {% if profile.resume %}
+                <span class="text-success small">✓ Resume active</span>
+            {% else %}
+                <span class="text-warning small">⚠ No resume uploaded</span>
+            {% endif %}
+        </div>
+
+        <!-- Application List -->
+        <h4 class="fw-bold mb-3 text-white">Applied Jobs</h4>
+        {% if applications %}
+            <div class="d-flex flex-column gap-3">
+                {% for app in applications %}
+                    <div class="glass-card p-4">
+                        <h6 class="fw-bold text-white mb-1">{{ app.job.title }}</h6>
+                        <p class="text-white-50 small mb-2">{{ app.job.recruiter.recruiter_profile.company_name|default:app.job.recruiter.username }}</p>
+                        
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <span class="badge badge-pill-custom status-{{ app.status }}">
+                                {{ app.get_status_display }}
+                            </span>
+                            <span class="small text-white-50 fw-bold">
+                                Match: <span class="text-gradient">{{ app.match_score }}%</span>
+                            </span>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="glass-card p-4 text-center">
+                <p class="text-white-50 mb-0 small">You haven't applied to any jobs yet.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

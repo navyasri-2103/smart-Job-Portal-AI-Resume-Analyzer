@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="glass-card p-5">
+            <h2 class="fw-bold mb-4 text-center text-gradient">🚀 Create Account</h2>
+            
+            <form method="POST">
+                {% csrf_token %}
+                
+                {% for field in form %}
+                    <div class="mb-3">
+                        <label class="form-label text-white-50 fw-bold">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.help_text %}
+                            <div class="form-text text-white-50 small mt-1">{{ field.help_text }}</div>
+                        {% endif %}
+                        {% if field.errors %}
+                            <div class="text-danger small mt-1">{{ field.errors }}</div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                
+                <button type="submit" class="btn btn-gradient-primary w-100 py-3 mt-3">Register</button>
+            </form>
+            
+            <div class="text-center mt-4">
+                <p class="text-white-50 mb-0">Already have an account? <a href="{% url 'login' %}" style="color: #a78bfa;">Sign In</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

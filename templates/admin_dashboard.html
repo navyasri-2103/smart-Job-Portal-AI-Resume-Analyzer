@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-card p-5 mb-5">
+    <h2 class="fw-bold mb-2 text-gradient">📊 Platform Administration Stats</h2>
+    <p class="text-white-50 mb-0">Monitor active users, job postings, recruitment statuses, and system-wide analytics.</p>
+</div>
+
+<!-- Stats Indicators Grid -->
+<div class="row mb-5">
+    <div class="col-lg-3 col-sm-6 mb-4">
+        <div class="glass-card p-4 text-center">
+            <h5 class="text-white-50 small fw-bold">TOTAL USERS</h5>
+            <h1 class="display-5 fw-bold text-white my-2">{{ total_users }}</h1>
+            <span class="badge bg-purple bg-opacity-25 text-purple" style="background:rgba(139,92,246,0.1); color:#c084fc;">Registered</span>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6 mb-4">
+        <div class="glass-card p-4 text-center">
+            <h5 class="text-white-50 small fw-bold">ACTIVE JOB POSTS</h5>
+            <h1 class="display-5 fw-bold text-white my-2">{{ total_jobs }}</h1>
+            <span class="badge bg-info bg-opacity-25 text-info" style="background:rgba(13,202,240,0.1); color:#0dcaf0;">Open Positions</span>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6 mb-4">
+        <div class="glass-card p-4 text-center">
+            <h5 class="text-white-50 small fw-bold">TOTAL APPLICATIONS</h5>
+            <h1 class="display-5 fw-bold text-white my-2">{{ total_applications }}</h1>
+            <span class="badge bg-success bg-opacity-25 text-success" style="background:rgba(25,135,84,0.1); color:#198754;">Submitted</span>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6 mb-4">
+        <div class="glass-card p-4 text-center">
+            <h5 class="text-white-50 small fw-bold">MATCH RATE (AVG)</h5>
+            <h1 class="display-5 fw-bold text-white my-2">72%</h1>
+            <span class="badge bg-warning bg-opacity-25 text-warning" style="background:rgba(255,193,7,0.1); color:#ffc107;">AI Evaluated</span>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row -->
+<div class="row">
+    <!-- User Breakdown Chart -->
+    <div class="col-lg-6 mb-4">
+        <div class="glass-card p-5">
+            <h4 class="fw-bold mb-4 text-white text-center">👥 User Type Distribution</h4>
+            <div style="position: relative; height:300px; width:100%">
+                <canvas id="userTypeChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Status Split Chart -->
+    <div class="col-lg-6 mb-4">
+        <div class="glass-card p-5">
+            <h4 class="fw-bold mb-4 text-white text-center">📋 Application Status Split</h4>
+            <div style="position: relative; height:300px; width:100%">
+                <canvas id="appStatusChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Hidden element to pass data to JS safely without editor warnings -->
+<div id="chart-data" 
+     data-seekers="{{ total_seekers|default:0 }}" 
+     data-recruiters="{{ total_recruiters|default:0 }}"
+     data-applied="{{ app_applied|default:0 }}"
+     data-review="{{ app_review|default:0 }}"
+     data-shortlisted="{{ app_shortlisted|default:0 }}"
+     data-rejected="{{ app_rejected|default:0 }}"
+     style="display: none;">
+</div>
+
+<script>
+    // Read clean data from HTML elements (avoids editor syntax highlights)
+    const chartDataDiv = document.getElementById('chart-data');
+    const seekers = parseInt(chartDataDiv.getAttribute('data-seekers')) || 0;
+    const recruiters = parseInt(chartDataDiv.getAttribute('data-recruiters')) || 0;
+    const applied = parseInt(chartDataDiv.getAttribute('data-applied')) || 0;
+    const review = parseInt(chartDataDiv.getAttribute('data-review')) || 0;
+    const shortlisted = parseInt(chartDataDiv.getAttribute('data-shortlisted')) || 0;
+    const rejected = parseInt(chartDataDiv.getAttribute('data-rejected')) || 0;
+
+    // 1. User Type Distribution Chart
+    const userCtx = document.getElementById('userTypeChart').getContext('2d');
+    new Chart(userCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Job Seekers', 'Recruiters'],
+            datasets: [{
+                label: 'Users count',
+                data: [seekers, recruiters],
+                backgroundColor: [
+                    'rgba(139, 92, 246, 0.65)',  // Seeker color
+                    'rgba(14, 165, 233, 0.65)'   // Recruiter color
+                ],
+                borderColor: [
+                    'rgba(139, 92, 246, 1)',
+                    'rgba(14, 165, 233, 1)'
+                ],
+                borderWidth: 1,
+                borderRadius: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                    ticks: { color: '#94a3b8' }
+                },
+                x: {
+                    grid: { display: false },
+                    ticks: { color: '#94a3b8' }
+                }
+            }
+        }
+    });
+
+    // 2. Application Status Split Chart
+    const statusCtx = document.getElementById('appStatusChart').getContext('2d');
+    new Chart(statusCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Applied', 'Under Review', 'Shortlisted', 'Rejected'],
+            datasets: [{
+                data: [applied, review, shortlisted, rejected],
+                backgroundColor: [
+                    'rgba(59, 130, 246, 0.6)',  // Blue
+                    'rgba(245, 158, 11, 0.6)',  // Yellow
+                    'rgba(16, 185, 129, 0.6)',  // Green
+                    'rgba(239, 68, 68, 0.6)'    // Red
+                ],
+                borderColor: [
+                    'rgba(59, 130, 246, 1)',
+                    'rgba(245, 158, 11, 1)',
+                    'rgba(16, 185, 129, 1)',
+                    'rgba(239, 68, 68, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { color: '#e2e8f0', padding: 15 }
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-card p-5 mb-5">
+    <h2 class="fw-bold mb-4 text-gradient">🔍 Explore Opportunities</h2>
+    
+    <!-- Search and Filter Form -->
+    <form method="GET" class="row g-3">
+        <div class="col-md-6">
+            <input type="text" name="q" class="form-control" placeholder="Search by Job Title, Description, or Skills..." value="{{ query }}">
+        </div>
+        <div class="col-md-4">
+            <input type="text" name="location" class="form-control" placeholder="Filter by Location..." value="{{ location }}">
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-gradient-primary w-100 py-3">Find Jobs</button>
+        </div>
+    </form>
+</div>
+
+<!-- Job List Grid -->
+<div class="row">
+    {% if jobs %}
+        {% for job in jobs %}
+            <div class="col-md-12 mb-3">
+                <div class="glass-card p-4">
+                    <div class="d-flex flex-md-row flex-column justify-content-between align-items-md-center gap-3">
+                        <div>
+                            <h4 class="fw-bold text-white mb-1">{{ job.title }}</h4>
+                            <h6 class="text-white-50 mb-3">
+                                🏢 {{ job.recruiter.recruiter_profile.company_name|default:job.recruiter.username }} | 📍 {{ job.location }} | 💰 {{ job.salary_range }}
+                            </h6>
+                            <p class="text-white-50 mb-3">{{ job.description|truncatewords:40 }}</p>
+                            <div class="d-flex flex-wrap mb-2">
+                                {% for skill in job.get_skills_list %}
+                                    <span class="skill-tag">{{ skill }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="text-md-end text-start">
+                            <a href="{% url 'apply_job' job_id=job.id %}" class="btn btn-gradient-primary px-4 py-2 mt-2">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="col-12">
+            <div class="glass-card p-5 text-center">
+                <p class="text-white-50 mb-0">No job openings found matching your search criteria.</p>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

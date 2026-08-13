@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-card p-5 mb-5 d-flex flex-md-row flex-column justify-content-between align-items-md-center gap-3">
+    <div>
+        <h2 class="fw-bold mb-2">Welcome back, <span class="text-gradient">{{ user.recruiter_profile.company_name|default:user.username }}</span></h2>
+        <p class="text-white-50 mb-0">Manage your active job postings and sort applicants by their AI compatibility scores.</p>
+    </div>
+    <div>
+        <a href="{% url 'job_create' %}" class="btn btn-gradient-primary py-3 px-4">➕ Post Job Opening</a>
+    </div>
+</div>
+
+<h3 class="fw-bold mb-4 text-white">Active Job Postings</h3>
+<div class="row">
+    {% if jobs %}
+        {% for job in jobs %}
+            <div class="col-md-12 mb-3">
+                <div class="glass-card p-4 d-flex flex-md-row flex-column align-items-md-center justify-content-between gap-3">
+                    <div>
+                        <h4 class="fw-bold text-white mb-1">{{ job.title }}</h4>
+                        <p class="text-white-50 mb-2 small">📍 {{ job.location }} | 💰 Salary: {{ job.salary_range }} | 📅 Posted: {{ job.date_posted|date:"M d, Y" }}</p>
+                        <div class="d-flex flex-wrap">
+                            {% for skill in job.get_skills_list %}
+                                <span class="skill-tag">{{ skill }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="text-md-end text-start">
+                        <span class="badge bg-dark border border-secondary text-white px-3 py-2 rounded-pill fs-6 mb-2 d-inline-block">
+                            {{ job.applications.count }} Applicants
+                        </span>
+                        <div>
+                            <a href="{% url 'view_candidates' job_id=job.id %}" class="btn btn-gradient-primary btn-sm px-4 py-2">Manage Applicants</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="col-12">
+            <div class="glass-card p-5 text-center">
+                <p class="text-white-50 mb-3">You haven't posted any job openings yet.</p>
+                <a href="{% url 'job_create' %}" class="btn btn-gradient-primary">Post Your First Job</a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
