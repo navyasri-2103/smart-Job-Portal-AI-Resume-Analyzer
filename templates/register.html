@@ -11,11 +11,39 @@
                 
                 {% for field in form %}
                     <div class="mb-3">
-                        <label class="form-label text-white-50 fw-bold">{{ field.label }}</label>
-                        {{ field }}
-                        {% if field.help_text %}
-                            <div class="form-text text-white-50 small mt-1">{{ field.help_text }}</div>
+                        {% if field.name == 'role' %}
+                            <label class="form-label text-white-50 fw-bold d-block">{{ field.label }}</label>
+                            
+                            <!-- Custom styled selector cards -->
+                            <div class="d-flex gap-3 my-2">
+                                <div class="card-role flex-grow-1 p-3 border rounded text-center" id="role-seeker-card" onclick="selectRole('seeker')" style="cursor:pointer; border-color:#2563eb; background-color:#eff6ff; transition:all 0.2s ease;">
+                                    <div class="fs-2 mb-1">👨‍💻</div>
+                                    <div class="fw-bold text-white">Job Seeker</div>
+                                    <div class="small text-muted" style="font-size:0.75rem;">Find jobs & parse resume</div>
+                                </div>
+                                <div class="card-role flex-grow-1 p-3 border rounded text-center" id="role-recruiter-card" onclick="selectRole('recruiter')" style="cursor:pointer; border-color:#cbd5e1; background-color:#ffffff; transition:all 0.2s ease;">
+                                    <div class="fs-2 mb-1">🏢</div>
+                                    <div class="fw-bold text-white">Recruiter</div>
+                                    <div class="small text-muted" style="font-size:0.75rem;">Post openings & hire talent</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Hidden default radio inputs for form submission compatibility -->
+                            <div style="display: none;">
+                                {{ field }}
+                            </div>
+                            
+                            {% if field.help_text %}
+                                <div class="form-text text-white-50 small mt-2">{{ field.help_text }}</div>
+                            {% endif %}
+                        {% else %}
+                            <label class="form-label text-white-50 fw-bold">{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.help_text %}
+                                <div class="form-text text-white-50 small mt-1">{{ field.help_text }}</div>
+                            {% endif %}
                         {% endif %}
+                        
                         {% if field.errors %}
                             <div class="text-danger small mt-1">{{ field.errors }}</div>
                         {% endif %}
@@ -26,9 +54,43 @@
             </form>
             
             <div class="text-center mt-4">
-                <p class="text-white-50 mb-0">Already have an account? <a href="{% url 'login' %}" style="color: #a78bfa;">Sign In</a></p>
+                <p class="text-white-50 mb-0">Already have an account? <a href="{% url 'login' %}" style="color: #2563eb;">Sign In</a></p>
             </div>
         </div>
     </div>
 </div>
+
+<!-- Simple script to control card highlights and values -->
+<script>
+    function selectRole(role) {
+        // Update hidden inputs
+        var inputs = document.getElementsByName('role');
+        for (var i = 0; i < inputs.length; i++) {
+            if (inputs[i].value === role) {
+                inputs[i].checked = true;
+            }
+        }
+        
+        // Update card visual states
+        var seekerCard = document.getElementById('role-seeker-card');
+        var recruiterCard = document.getElementById('role-recruiter-card');
+        
+        if (role === 'seeker') {
+            seekerCard.style.borderColor = '#2563eb';
+            seekerCard.style.backgroundColor = '#eff6ff';
+            recruiterCard.style.borderColor = '#cbd5e1';
+            recruiterCard.style.backgroundColor = '#ffffff';
+        } else {
+            recruiterCard.style.borderColor = '#2563eb';
+            recruiterCard.style.backgroundColor = '#eff6ff';
+            seekerCard.style.borderColor = '#cbd5e1';
+            seekerCard.style.backgroundColor = '#ffffff';
+        }
+    }
+
+    // Run on load to set initial state
+    document.addEventListener("DOMContentLoaded", function() {
+        selectRole('seeker');
+    });
+</script>
 {% endblock %}
