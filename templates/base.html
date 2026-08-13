@@ -11,7 +11,7 @@
     <style>
         body {
             font-family: 'Outfit', sans-serif;
-            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
             color: #f1f5f9;
             min-height: 100vh;
         }
@@ -33,11 +33,11 @@
 
         .glass-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 12px 40px 0 rgba(124, 58, 237, 0.2);
+            box-shadow: 0 12px 40px 0 rgba(14, 165, 233, 0.15);
         }
 
         .gradient-btn {
-            background: linear-gradient(90deg, #7c3aed 0%, #4f46e5 100%);
+            background: linear-gradient(90deg, #0284c7 0%, #0369a1 100%);
             border: none;
             color: #fff;
             font-weight: 600;
@@ -65,12 +65,12 @@
             content: attr(data-score) "%";
             font-size: 1.5rem;
             font-weight: 800;
-            color: #a78bfa;
+            color: #38bdf8;
         }
         .skill-tag {
-            background: rgba(139, 92, 246, 0.12);
-            color: #c084fc;
-            border: 1px solid rgba(139, 92, 246, 0.25);
+            background: rgba(14, 165, 233, 0.08);
+            color: #38bdf8;
+            border: 1px solid rgba(14, 165, 233, 0.2);
             padding: 4px 12px;
             border-radius: 50px;
             font-size: 0.85rem;
@@ -88,7 +88,7 @@
             margin: 4px;
         }
         .text-gradient {
-            background: linear-gradient(135deg, #a78bfa 0%, #818cf8 100%);
+            background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -110,7 +110,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
         <div class="container">
             <a class="navbar-brand fw-bold text-white fs-3" href="{% url 'home' %}">
-                💡 <span class="text-purple" style="color:#a78bfa;">AI</span> JobPortal
+                💡 <span style="color:#38bdf8;">AI</span> JobPortal
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
@@ -156,7 +156,7 @@
             for (var i = 0; i < circles.length; i++) {
                 var circle = circles[i];
                 var score = parseInt(circle.getAttribute('data-score')) || 0;
-                circle.style.background = 'radial-gradient(closest-side, #1e293b 79%, transparent 80% 100%), conic-gradient(#7c3aed ' + score + '%, #334155 0)';
+                circle.style.background = 'radial-gradient(closest-side, #1e293b 79%, transparent 80% 100%), conic-gradient(#0ea5e9 ' + score + '%, #334155 0)';
             }
         });
     </script>
